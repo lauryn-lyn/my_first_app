@@ -1,81 +1,44 @@
 
 import 'package:flutter/material.dart';
 
-void main() => runApp(const CardApp());
+void main() {
+  runApp(const MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: CardApp(),
+  ));
+}
 
 class CardApp extends StatelessWidget {
   const CardApp({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color.fromARGB(255, 35, 150, 0),
-        ),
-      ),
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Profile'),
-        ),
-        body: const Padding(
-          padding: EdgeInsets.all(16),
-          child: ProfileCard(
-            name: 'Amina Ngo',
-            role: 'Farmer, Mbalmayo',
-            phone: '+237 600000000',
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class ProfileCard extends StatelessWidget {
-  const ProfileCard({
-    super.key,
-    required this.name,
-    required this.role,
-    required this.phone,
-  });
-
-  final String name;
-  final String role;
-  final String phone;
+  final List<String> items = const [
+    'Laptop',
+    'Smartphone',
+    'Headphones',
+  ];
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('My Favourite Items'),
+        backgroundColor: Colors.blue,
+      ),
+      body: ListView.builder(
+        itemCount: items.length,
+        itemBuilder: (context, index) {
+          final item = items[index];
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            const CircleAvatar(
-              radius: 32,
-              child: Icon(Icons.person, size: 32),
+          return Card(
+            margin: const EdgeInsets.all(10),
+            child: ListTile(
+              leading: const Icon(Icons.star, color: Colors.blue),
+              title: Text(item),
+              subtitle: Text('This is one of my favourite items.'),
+              trailing: const Icon(Icons.arrow_forward),
             ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(name, style: textTheme.titleLarge),
-                  Text(role),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      const Icon(Icons.phone, size: 16),
-                      const SizedBox(width: 4),
-                      Text(phone),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
