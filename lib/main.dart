@@ -2,9 +2,7 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MaterialApp(
-    home: MyApp(),
-  ));
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -12,18 +10,28 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Overflow Test'),
-      ),
-      body: Row(
-        children: [
-          const Icon(Icons.star, size: 40),
-          const Text(
-            'Welcome to my application. This is a very long text that will cause an overflow error because it does not have enough space.',
-            style: TextStyle(fontSize: 20),
-          ),
-        ],
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Question 7 - Row Overflow'),
+          backgroundColor: Colors.blue,
+        ),
+        body: Row(
+          children: [
+            const Icon(
+              Icons.star,
+              size: 50,
+            ),
+            Expanded(
+              child: Text(
+                'Flutter is a powerful framework for building beautiful applications across multiple platforms.',
+                style: const TextStyle(fontSize: 25),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
